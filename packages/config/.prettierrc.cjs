@@ -1,0 +1,9 @@
+module.exports = {
+  arrowParens: 'avoid',
+  printWidth: 120,
+  quoteProps: 'consistent',
+  singleQuote: true,
+  tabWidth: 2,
+  trailingComma: 'all',
+  useTabs: false,
+};

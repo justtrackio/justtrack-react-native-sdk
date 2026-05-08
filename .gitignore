@@ -1,0 +1,17 @@
+# OSX
+#
+.DS_Store
+
+# node.js
+#
+node_modules/
+npm-debug.log
+yarn-error.log
+
+.yarn/install-state.gz
+
+.idea
+
+# Local developer secrets
+local.properties
+example/src/localConfig.generated.ts

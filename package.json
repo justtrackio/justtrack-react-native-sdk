@@ -1,0 +1,24 @@
+{
+  "name": "@justtrack/react-native-root",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "packages/integrations/*",
+    "example"
+  ],
+  "scripts": {
+    "example": "yarn workspace example",
+    "sdk": "yarn workspace react-native-justtrack-sdk",
+    "applovin": "yarn workspace justtrack-adapter-applovin",
+    "firebase": "yarn workspace justtrack-adapter-firebase",
+    "ironsource": "yarn workspace justtrack-adapter-ironsource",
+    "google-odm": "yarn workspace justtrack-adapter-google-odm",
+    "forall": "yarn workspaces foreach -Apt --no-private",
+    "lint": "yarn forall run lint",
+    "lint:fix": "yarn forall run lint --fix",
+    "typecheck": "yarn forall run typecheck",
+    "build": "yarn generate:local-config && yarn forall run build",
+    "generate:local-config": "node scripts/generate-local-config.mjs"
+  },
+  "packageManager": "yarn@4.12.0"
+}

@@ -1,0 +1,7 @@
+{
+  "extends": "@justtrack/react-native-config/tsconfig-integration-build.json",
+  "compilerOptions": {
+    "rootDir": "src"
+  },
+  "include": ["src"]
+}

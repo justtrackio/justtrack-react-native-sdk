@@ -1,0 +1,24 @@
+{
+  "name": "@justtrack/react-native-config",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./prettier": "./.prettierrc.cjs",
+    "./eslint-base": "./eslint-base.js",
+    "./eslint-integration": "./eslint-integration.js",
+    "./tsconfig-base.json": "./tsconfig.base.json",
+    "./tsconfig-integration.json": "./tsconfig.integration.json",
+    "./tsconfig-integration-build.json": "./tsconfig.integration.build.json"
+  },
+  "dependencies": {
+    "@eslint/compat": "^1.2.7",
+    "@eslint/eslintrc": "^3.3.0",
+    "@eslint/js": "^9.22.0",
+    "@react-native/eslint-config": "^0.78.0",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-prettier": "^5.2.3",
+    "globals": "^15.0.0",
+    "prettier": "^3.0.3"
+  }
+}

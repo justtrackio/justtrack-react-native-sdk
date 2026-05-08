@@ -1,0 +1,11 @@
+{
+  "extends": "@justtrack/react-native-config/tsconfig-base.json",
+  "compilerOptions": {
+    "moduleResolution": "node",
+    "baseUrl": ".",
+    "paths": {
+      "react-native-justtrack-sdk": ["./src/index"]
+    }
+  },
+  "include": ["src/**/*", "tests/**/*"]
+}

@@ -1,0 +1,7 @@
+{
+  "extends": "@justtrack/react-native-config/tsconfig-base.json",
+  "compilerOptions": {
+    "moduleResolution": "node",
+    "baseUrl": "."
+  }
+}

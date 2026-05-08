@@ -1,0 +1,33 @@
+buildscript {
+    def localProperties = new Properties()
+    def localPropertiesFile = rootProject.file("../../local.properties")
+    if (localPropertiesFile.exists()) {
+        localPropertiesFile.withInputStream { stream -> localProperties.load(stream) }
+    }
+
+    ext {
+        buildToolsVersion = "35.0.0"
+        minSdkVersion = 24
+        compileSdkVersion = 35
+        targetSdkVersion = 34
+        ndkVersion = "26.1.10909125"
+        kotlinVersion = "1.9.25"
+    }
+    repositories {
+        google()
+        mavenCentral()
+        if (localProperties.containsKey("mavenTestUrl")) {
+            maven {
+                url localProperties.getProperty("mavenTestUrl")
+            }
+        }
+    }
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.7.3")
+        classpath("com.facebook.react:react-native-gradle-plugin")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+        classpath "com.google.gms:google-services:4.4.3"
+    }
+}
+
+apply plugin: "com.facebook.react.rootproject"
