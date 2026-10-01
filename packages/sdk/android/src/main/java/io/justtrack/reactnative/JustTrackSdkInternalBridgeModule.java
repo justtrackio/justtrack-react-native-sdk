@@ -47,6 +47,7 @@ public class JustTrackSdkInternalBridgeModule extends NativeJustTrackSdkInternal
     boolean manualStart,
     boolean loggingEnabled,
     @Nullable String serverUrl,
+    boolean enableConnectionTracking,
     @NonNull Promise promise
   ) {
     impl.initSdk(
@@ -66,6 +67,7 @@ public class JustTrackSdkInternalBridgeModule extends NativeJustTrackSdkInternal
       manualStart,
       loggingEnabled,
       serverUrl,
+      enableConnectionTracking,
       promise
     );
   }
@@ -100,6 +102,21 @@ public class JustTrackSdkInternalBridgeModule extends NativeJustTrackSdkInternal
   @Override
   public void setAutomaticInAppPurchaseTracking(boolean automaticInAppPurchaseTracking, @NonNull Promise promise) {
     impl.setAutomaticInAppPurchaseTracking(automaticInAppPurchaseTracking, promise);
+  }
+
+  @Override
+  public void setGlobalDimension0(@Nullable String value, @NonNull Promise promise) {
+    impl.setGlobalDimension0(value, promise);
+  }
+
+  @Override
+  public void setGlobalDimension1(@Nullable String value, @NonNull Promise promise) {
+    impl.setGlobalDimension1(value, promise);
+  }
+
+  @Override
+  public void setGlobalDimension2(@Nullable String value, @NonNull Promise promise) {
+    impl.setGlobalDimension2(value, promise);
   }
 
   @Override
@@ -141,11 +158,6 @@ public class JustTrackSdkInternalBridgeModule extends NativeJustTrackSdkInternal
   @Override
   public void getAdvertiserIdInfo(@NonNull Promise promise) {
     impl.getAdvertiserIdInfo(promise);
-  }
-
-  @Override
-  public void getTestGroupId(@NonNull Promise promise) {
-    impl.getTestGroupId(promise);
   }
 
   @Override

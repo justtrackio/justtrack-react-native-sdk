@@ -1,5 +1,4 @@
 #import <React/RCTBridgeModule.h>
-#import <React/RCTViewManager.h>
 #import <React/RCTEventEmitter.h>
 #import <JustTrackSDK/JustTrackSDK.h>
 #import <JustTrackReactNativeSDK-Swift.h>
@@ -26,6 +25,7 @@ RCT_EXTERN_METHOD(initSdk:
         manualStart:(BOOL)manualStart
         loggingEnabled:(BOOL)loggingEnabled
         serverUrl:(nullable NSString *)serverUrl
+        enableConnectionTracking:(BOOL)enableConnectionTracking
         resolve:(RCTPromiseResolveBlock)resolve
         reject:(RCTPromiseRejectBlock)reject
 )
@@ -51,11 +51,6 @@ RCT_EXTERN_METHOD(isRunning:
 )
 
 RCT_EXTERN_METHOD(getAttribution:
-(RCTPromiseResolveBlock)resolve
-        reject:(RCTPromiseRejectBlock)reject
-)
-
-RCT_EXTERN_METHOD(getTestGroupId:
 (RCTPromiseResolveBlock)resolve
         reject:(RCTPromiseRejectBlock)reject
 )
@@ -106,6 +101,24 @@ RCT_EXTERN_METHOD(setUserId:
 
 RCT_EXTERN_METHOD(setFirebaseAppInstanceId:
 (nonnull NSString *) firebaseAppInstanceId
+        resolve:(RCTPromiseResolveBlock)resolve
+        reject:(RCTPromiseRejectBlock)reject
+)
+
+RCT_EXTERN_METHOD(setGlobalDimension0:
+(nullable NSString *)value
+        resolve:(RCTPromiseResolveBlock)resolve
+        reject:(RCTPromiseRejectBlock)reject
+)
+
+RCT_EXTERN_METHOD(setGlobalDimension1:
+(nullable NSString *)value
+        resolve:(RCTPromiseResolveBlock)resolve
+        reject:(RCTPromiseRejectBlock)reject
+)
+
+RCT_EXTERN_METHOD(setGlobalDimension2:
+(nullable NSString *)value
         resolve:(RCTPromiseResolveBlock)resolve
         reject:(RCTPromiseRejectBlock)reject
 )

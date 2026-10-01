@@ -18,7 +18,7 @@ Pod::Spec.new do |s|
   s.private_header_files = "ios/**/*.h"
 
   s.dependency 'JustTrackSDK'
-  s.dependency 'JustTrackSDKIronSourceAdapter'
+  s.dependency 'JustTrackSDKIronSourceAdapter', '1.0.0'
   s.dependency 'React-Core'
 
   if ENV['RCT_NEW_ARCH_ENABLED'] == '1'

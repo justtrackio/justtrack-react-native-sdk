@@ -18,7 +18,7 @@ Pod::Spec.new do |s|
   s.private_header_files = "ios/**/*.h"
 
   s.dependency 'JustTrackSDK'
-  s.dependency 'JustTrackSDKAppLovinAdapter'
+  s.dependency 'JustTrackSDKAppLovinAdapter', '1.0.1'
   s.dependency 'React-Core'
 
   if ENV['RCT_NEW_ARCH_ENABLED'] == '1'

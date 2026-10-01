@@ -221,6 +221,31 @@ describe('Constants', () => {
       expect(event.getDimensions()).not.toHaveProperty('jt_token');
       expect(event.getValue()).toBeNull();
     });
+
+    it('should create purchase event with JtPurchaseAction click', () => {
+      const event = new JtPurchaseEvent('click', 'item_pack_1', undefined, 'premium_pack');
+
+      expect(event.getName()).toBe('jt_purchase');
+      expect(event.getDimensions()).toHaveProperty('jt_action', 'click');
+      expect(event.getDimensions()).toHaveProperty('jt_product_id', 'item_pack_1');
+      expect(event.getDimensions()).toHaveProperty('jt_product_type', 'premium_pack');
+    });
+
+    it('should create purchase event with JtPurchaseAction view', () => {
+      const event = new JtPurchaseEvent('view', 'gold_pack', 'token_abc', 'currency', 5);
+
+      expect(event.getName()).toBe('jt_purchase');
+      expect(event.getDimensions()).toHaveProperty('jt_action', 'view');
+      expect(event.getDimensions()).toHaveProperty('jt_product_id', 'gold_pack');
+      expect(event.getDimensions()).toHaveProperty('jt_token', 'token_abc');
+      expect(event.getDimensions()).toHaveProperty('jt_product_type', 'currency');
+      const value = event.getValue();
+      expect(value).not.toBeNull();
+      expect(value?.value).toBe(5);
+      if (value && 'unit' in value) {
+        expect(value.unit).toBe(Unit.Count);
+      }
+    });
   });
 
   describe('JtAdEvent', () => {
@@ -263,7 +288,16 @@ describe('Constants', () => {
     });
 
     it('should create ad event with string ad unit', () => {
-      const event = new JtAdEvent('click', undefined, undefined, undefined, undefined, undefined, undefined, 'custom_unit');
+      const event = new JtAdEvent(
+        'click',
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        'custom_unit',
+      );
 
       expect(event.getDimensions()).toHaveProperty('jt_ad_unit', 'custom_unit');
     });
@@ -298,9 +332,36 @@ describe('Constants', () => {
     });
 
     it('should handle different ad unit types', () => {
-      const bannerEvent = new JtAdEvent('show', undefined, undefined, undefined, undefined, undefined, undefined, 'banner');
-      const interstitialEvent = new JtAdEvent('show', undefined, undefined, undefined, undefined, undefined, undefined, 'interstitial');
-      const rewardedEvent = new JtAdEvent('show', undefined, undefined, undefined, undefined, undefined, undefined, 'rewarded');
+      const bannerEvent = new JtAdEvent(
+        'show',
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        'banner',
+      );
+      const interstitialEvent = new JtAdEvent(
+        'show',
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        'interstitial',
+      );
+      const rewardedEvent = new JtAdEvent(
+        'show',
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        'rewarded',
+      );
 
       expect(bannerEvent.getDimensions()).toHaveProperty('jt_ad_unit', 'banner');
       expect(interstitialEvent.getDimensions()).toHaveProperty('jt_ad_unit', 'interstitial');

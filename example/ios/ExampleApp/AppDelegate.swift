@@ -1,31 +1,48 @@
-import UIKit
 import React
 import React_RCTAppDelegate
+import ReactAppDependencyProvider
+import UIKit
 
-@UIApplicationMain
-class AppDelegate: RCTAppDelegate {
+@main
+class AppDelegate: UIResponder, UIApplicationDelegate {
+  var window: UIWindow?
 
-  override init() {
-    super.init()
-    self.moduleName = "JustTrackSdkExample"
-    self.initialProps = nil
+  var reactNativeDelegate: ReactNativeDelegate?
+  var reactNativeFactory: RCTReactNativeFactory?
+
+  func application(
+    _ application: UIApplication,
+    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+  ) -> Bool {
+    let delegate = ReactNativeDelegate()
+    let factory = RCTReactNativeFactory(delegate: delegate)
+    delegate.dependencyProvider = RCTAppDependencyProvider()
+
+    reactNativeDelegate = delegate
+    reactNativeFactory = factory
+
+    window = UIWindow(frame: UIScreen.main.bounds)
+
+    factory.startReactNative(
+      withModuleName: "JustTrackSdkExample",
+      in: window,
+      launchOptions: launchOptions
+    )
+
+    return true
+  }
+}
+
+class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
+  override func sourceURL(for bridge: RCTBridge) -> URL? {
+    bundleURL()
   }
 
-override func bundleURL() -> URL? {
+  override func bundleURL() -> URL? {
 #if DEBUG
-  return RCTBundleURLProvider.sharedSettings()
-    .jsBundleURL(forBundleRoot: "index", fallbackExtension: nil)
+    RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
 #else
-  return Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+    Bundle.main.url(forResource: "main", withExtension: "jsbundle")
 #endif
-}
-
-@objc override func sourceURL(for bridge: RCTBridge!) -> URL! {
-#if DEBUG
-  return RCTBundleURLProvider.sharedSettings()
-    .jsBundleURL(forBundleRoot: "index", fallbackExtension: nil)
-#else
-  return Bundle.main.url(forResource: "main", withExtension: "jsbundle")
-#endif
-}
+  }
 }

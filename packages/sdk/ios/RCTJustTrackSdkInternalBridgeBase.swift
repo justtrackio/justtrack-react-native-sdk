@@ -28,6 +28,7 @@ class RCTJustTrackSdkInternalBridgeBase: RCTEventEmitter {
           manualStart:
           loggingEnabled:
           serverUrl:
+          enableConnectionTracking:
           resolve:
           reject:
     )
@@ -46,6 +47,7 @@ class RCTJustTrackSdkInternalBridgeBase: RCTEventEmitter {
         manualStart: Bool,
         loggingEnabled: Bool,
         serverUrl: String?,
+        enableConnectionTracking: Bool,
         resolve: @escaping RCTPromiseResolveBlock,
         reject: @escaping RCTPromiseRejectBlock) -> Void {
             DispatchQueue.main.async {
@@ -88,6 +90,7 @@ class RCTJustTrackSdkInternalBridgeBase: RCTEventEmitter {
 
                     builder = builder.set(manualStart: manualStart)
                     builder = builder.set(isLoggingEnabled: loggingEnabled)
+                    builder = builder.set(enableConnectionTracking: enableConnectionTracking)
 
                     if let serverUrl {
                         builder = try builder.set(serverUrl: serverUrl)
@@ -177,19 +180,6 @@ class RCTJustTrackSdkInternalBridgeBase: RCTEventEmitter {
                         resolve(data)
                 }
             })
-        } catch {
-            Self.rejectWithError(rejecter: reject, exception: error)
-        }
-    }
-
-    @objc(getTestGroupId:reject:)
-    func getTestGroupId(
-        _ resolve: @escaping RCTPromiseResolveBlock,
-        reject: @escaping RCTPromiseRejectBlock
-    ) -> Void {
-        do {
-            let sdk = try getInstance()
-            resolve(sdk.testGroupId)
         } catch {
             Self.rejectWithError(rejecter: reject, exception: error)
         }
@@ -403,6 +393,39 @@ class RCTJustTrackSdkInternalBridgeBase: RCTEventEmitter {
         }
     }
 
+    @objc(setGlobalDimension0:resolve:reject:)
+    func setGlobalDimension0(_ value: String?, resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) {
+        do {
+            let sdk = try getInstance()
+            sdk.set(globalDimension0: value)
+            resolve(nil)
+        } catch {
+            Self.rejectWithError(rejecter: reject, exception: error)
+        }
+    }
+
+    @objc(setGlobalDimension1:resolve:reject:)
+    func setGlobalDimension1(_ value: String?, resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) {
+        do {
+            let sdk = try getInstance()
+            sdk.set(globalDimension1: value)
+            resolve(nil)
+        } catch {
+            Self.rejectWithError(rejecter: reject, exception: error)
+        }
+    }
+
+    @objc(setGlobalDimension2:resolve:reject:)
+    func setGlobalDimension2(_ value: String?, resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) {
+        do {
+            let sdk = try getInstance()
+            sdk.set(globalDimension2: value)
+            resolve(nil)
+        } catch {
+            Self.rejectWithError(rejecter: reject, exception: error)
+        }
+    }
+
     @objc(setExperimentVariant:variant:tags:happenedAtMs:resolve:reject:)
     func setExperimentVariant(
         _ experiment: String,
@@ -452,7 +475,7 @@ class RCTJustTrackSdkInternalBridgeBase: RCTEventEmitter {
     func getPreliminaryRetargetingParameters(_ resolve: @escaping RCTPromiseResolveBlock, reject: @escaping RCTPromiseRejectBlock) -> Void {
         do {
             let sdk = try getInstance()
-            resolve(serializePreliminaryRetartgetingParameters(parameters: sdk.preliminaryRetargetingParameters))
+            resolve(serializePreliminaryRetargetingParameters(parameters: sdk.preliminaryRetargetingParameters))
         } catch {
             Self.rejectWithError(rejecter: reject, exception: error)
         }
@@ -640,7 +663,7 @@ class RCTJustTrackSdkInternalBridgeBase: RCTEventEmitter {
         }
     }
 
-    private func serializePreliminaryRetartgetingParameters(parameters: PreliminaryRetargetingParameters?) -> [String: Any]? {
+    private func serializePreliminaryRetargetingParameters(parameters: PreliminaryRetargetingParameters?) -> [String: Any]? {
         guard var baseMap = serializeRetargetingParameter(retargetingParameter: parameters), let parameters else{
             return nil
         }
@@ -658,18 +681,7 @@ class RCTJustTrackSdkInternalBridgeBase: RCTEventEmitter {
                 self.sendEvent(withName: "justTrackPreliminaryRetargetingParametersValidated", body: params)
             case .failure(let error):
                 var params: [String: Any] = [:]
-                var message = ""
-                var current: Error? = error
-
-                while let currentError = current {
-                    message.append("\(type(of: currentError)): '\(currentError.localizedDescription)'")
-                    current = currentError
-
-                    if current != nil {
-                        message.append("\ncaused by ")
-                    }
-                }
-
+                let message = "\(type(of: error)): '\(error.localizedDescription)'"
                 params["exception"] = message
                 params["callbackId"] = callbackId
                 self.sendEvent(withName: "justTrackPreliminaryRetargetingParametersValidationFailed", body: params)
@@ -682,7 +694,6 @@ class RCTJustTrackSdkInternalBridgeBase: RCTEventEmitter {
     private func serializeAttribution(response: AttributionResponse) -> [String: Any] {
         var result: [String: Any] = [:]
         result["userType"] = response.userType
-        result["type"] = response.type
         result["channel"] = serializeChannel(channel: response.channel)
         result["campaign"] = serializeCampaign(campaign: response.campaign)
         result["partner"] = serializePartner(partner: response.partner)
@@ -757,7 +768,7 @@ class RCTJustTrackSdkInternalBridgeBase: RCTEventEmitter {
     }
 
     private func onPreliminaryRetargetingParameterReceived(response: PreliminaryRetargetingParameters) {
-        let params = serializePreliminaryRetartgetingParameters(parameters: response)
+        let params = serializePreliminaryRetargetingParameters(parameters: response)
         self.sendEvent(withName: "justTrackPreliminaryRetargetingParameters", body: params)
     }
 

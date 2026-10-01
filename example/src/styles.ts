@@ -141,6 +141,81 @@ const globalStyles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 10,
   },
+
+  // BottomTabs styles
+  tabsRoot: {
+    flex: 1,
+    backgroundColor: "#FFFF",
+  },
+
+  tabsContent: {
+    flex: 1,
+  },
+
+  tabsScroll: {
+    flexGrow: 1,
+  },
+
+  tabBar: {
+    flexDirection: "row",
+    alignItems: "stretch",
+    borderTopWidth: 1,
+    borderTopColor: "#DDD",
+    backgroundColor: "#FAFAFA",
+  },
+
+  // Keeps the horizontal tab bar hugging its content instead of expanding to fill
+  // the remaining vertical space of the column layout.
+  tabBarScroll: {
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+
+  tabBarItem: {
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    justifyContent: "center",
+    borderTopWidth: 3,
+    borderTopColor: "transparent",
+  },
+
+  tabBarItemActive: {
+    borderTopColor: "#2196F3",
+  },
+
+  tabBarLabel: {
+    fontSize: 12,
+    color: "#666",
+  },
+
+  tabBarLabelActive: {
+    color: "#2196F3",
+    fontWeight: "bold",
+  },
+
+  // Identifier rows (SdkTab)
+  identifierRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 10,
+  },
+
+  identifierInput: {
+    flex: 1,
+    marginRight: 8,
+    borderWidth: 1,
+    borderColor: "#ccc",
+    borderRadius: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+  },
+
+  resultText: {
+    marginTop: 4,
+    marginBottom: 12,
+    fontSize: 12,
+    color: "#444",
+  },
 });
 
 export default globalStyles;

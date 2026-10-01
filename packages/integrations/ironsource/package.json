@@ -1,6 +1,6 @@
 {
   "name": "justtrack-adapter-ironsource",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "A React Native adapter that enables seamless integration of IronSource with the JustTrack SDK.",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",

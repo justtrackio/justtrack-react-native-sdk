@@ -197,6 +197,38 @@ export class JtResourceEvent extends AppEvent {
 export class JtPurchaseEvent extends AppEvent {
   /**
    * Creates a JtPurchaseEvent instance.
+   * @param jt_action Type of action. Should be one of 'click' or 'view'.
+   * @param jt_product_id Specifies the ID of the purchase or subscription.
+   * @param jt_token Specifies the token for the subscription purchase for validation on the backend.
+   * @param jt_product_type Specify product type.
+   * @param count The count of the event.
+   */
+  public constructor(
+    jt_action: JtPurchaseAction,
+    jt_product_id: string,
+    jt_token: string | undefined,
+    jt_product_type: string,
+    count?: number | null,
+  );
+
+  /**
+   * Creates a JtPurchaseEvent instance.
+   * @param jt_action Type of action.
+   * @param jt_product_id Specifies the ID of the purchase or subscription.
+   * @param jt_token Specifies the token for the subscription purchase for validation on the backend.
+   * @param jt_product_type Specify product type.
+   * @param count The count of the event.
+   */
+  public constructor(
+    jt_action: string,
+    jt_product_id: string,
+    jt_token: string | undefined,
+    jt_product_type: string,
+    count?: number | null,
+  );
+
+  /**
+   * Creates a JtPurchaseEvent instance.
    * @param jt_action Type of action.
    * @param jt_product_id Specifies the ID of the purchase or subscription.
    * @param jt_token Specifies the token for the subscription purchase for validation on the backend.
@@ -225,6 +257,11 @@ export class JtPurchaseEvent extends AppEvent {
     super.addDimension(Dimension.JT_PRODUCT_TYPE, jt_product_type);
   }
 }
+
+/**
+ * Actions representing purchase event types.
+ */
+export type JtPurchaseAction = 'click' | 'view';
 
 /**
  * You can use this event to capture details of an ad like load, click, show etc. Ad impressions are automatically tracked by justtrack SDK for integrated networks. For networks not integrated you can use forwardAdImpression().

@@ -10,8 +10,6 @@ const ApplovinPage: React.FC = () => {
   const [inputCustomUserId, setInputCustomUserId] = useState<string>("");
 
   const init = async () => {
-    const customUserId =
-      inputCustomUserId.trim() === "" ? null : inputCustomUserId;
     const applovinSdkKey = getApplovinSdkKey();
 
     if (!applovinSdkKey) {
@@ -25,13 +23,22 @@ const ApplovinPage: React.FC = () => {
       .then((_: Configuration) => {
         // JustTrackSdk.integrateWithAppLovin(customUserId);
         setInitialized(true);
-        registerApplovinAdapter(customUserId);
         console.log("Applovin Initialized");
       })
       .catch((error) => {
         console.log("Applovin unable to initialize", error);
       });
     setInitialized(true);
+  };
+
+  const register = async () => {
+    const customUserId =
+      inputCustomUserId.trim() === "" ? null : inputCustomUserId;
+    if (isInitialized) {
+      registerApplovinAdapter(customUserId);
+    } else {
+      console.log("Need to successfully initialized first");
+    }
   };
 
   const startDebugMode = async () => {
@@ -54,6 +61,10 @@ const ApplovinPage: React.FC = () => {
       <View style={globalStyles.tab}>
         <Button title="Initialize" onPress={() => init()} />
       </View>
+      <View style={globalStyles.tab}>
+        <Button title="Register Adapter" onPress={() => register()} />
+      </View>
+
       <View style={globalStyles.tab}>
         <Button title="Show Debug" onPress={() => startDebugMode()} />
       </View>

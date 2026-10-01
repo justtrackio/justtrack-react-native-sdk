@@ -1,5 +1,48 @@
 # justtrack React Native SDK Changelog
 
+## Version 8.0.0 (Sep 15, 2026)
+
+- Promoted 8.0.0-rc1 to stable, with no additional changes.
+
+## Version 8.0.0-rc1 (Aug 06, 2026)
+
+- Added global dimensions via `setGlobalDimension0()`, `setGlobalDimension1()` and
+  `setGlobalDimension2()`. Values persist across app launches and are automatically attached to
+  every event as `jt_global_0`, `jt_global_1` and `jt_global_2`. Pass `null` to clear a dimension.
+- Added `.withEnableConnectionTracking()` to the SDK builder. When enabled, every tracked event
+  carries a `jt_connection_type` dimension with the value `online` or `offline`. Disabled by default.
+- Added a `JtPurchaseAction` type (`'click' | 'view'`) and a typed `JtPurchaseEvent` constructor
+  overload that accepts it, so the supported actions are discoverable from the types.
+- Updated Android native SDK to 8.0.0-rc1.
+- Updated iOS native SDK to 8.0.0-rc1.
+- `AttributionCampaign.id` is now a `string` and carries the campaign's external ID.
+  It previously inherited a numeric `id` from `AttributionNamed`.
+- Event values are now classified by their shape instead of with `instanceof`. A `Money` or `Value`
+  that did not come from this exact copy of the package — a plain object, a value restored from
+  JSON, or an instance from a second copy of the package in the bundle — is now recognised instead
+  of being published without its value.
+- Android: added support for Google Play Billing Library 8.x.
+- Removed `getTestGroupId()`. Use remote config or `setExperimentVariant()` for
+  experiment handling.
+- Removed `type` from the attribution data.
+
+## Version 7.1.2 (Jul 24, 2026)
+
+### Android
+- Updated Android native SDK to 7.1.3.
+- Fixed background service reporting an incorrect SDK version.
+
+## Version 7.1.1 (Jun 09, 2026)
+
+### Android
+- Updated Android native SDK to 7.1.1.
+- Added background syncing of events.
+- The SDK now removes stale assignments after .fetch() completes.
+
+### iOS
+- Updated iOS native SDK to 7.1.1.
+- Bumped the version to keep it aligned with the Android SDK version. No functional changes included in this release.
+
 ## Version 7.1.0 (Mar 06, 2026)
 
 ### Added

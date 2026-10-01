@@ -1,6 +1,6 @@
 {
   "name": "justtrack-adapter-applovin",
-  "version": "2.0.1",
+  "version": "2.0.3",
   "description": "A React Native adapter that enables seamless integration of Applovin with the JustTrack SDK.",
   "keywords": [
     "react-native",

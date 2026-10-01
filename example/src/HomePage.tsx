@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { Platform } from "react-native";
+import { Platform, View } from "react-native";
 import * as JustTrackSdk from "react-native-justtrack-sdk";
 import { registerAdapter as registerFirebaseAdapter } from "justtrack-adapter-firebase";
 import { registerAdapter as registerGoogleOdmAdapter } from "justtrack-adapter-google-odm";
 import { requestTrackingPermission } from "react-native-tracking-transparency";
-import Swiper from "react-native-swiper";
 import { BackHandler } from "react-native";
 
+import BottomTabs from "./BottomTabs";
 import AttributionTab from "./AttributionTab";
+import SdkTab from "./SdkTab";
 import ThirdPartyTab from "./ThirdPartyTab";
 import EventTab from "./EventTab";
 import IAPTab from "./IAPTab";
@@ -17,6 +18,7 @@ import IronsourcePage from "./IronsourcePage";
 // import IronsourceLegacyPage from './IronsourceLegacyPage';
 
 import ApplovinPage from "./ApplovinPage";
+import globalStyles from "./styles";
 
 import {
   getLocalApiKeyForPlatform,
@@ -33,6 +35,7 @@ type Props = {
   isManual: boolean;
   isAutoIAPTracking: boolean;
   isLoggingEnabled: boolean;
+  isConnectionTrackingEnabled: boolean;
   packageName: string | null;
   applicationVersionName: string | null;
   applicationVersionCode: string | null;
@@ -42,6 +45,7 @@ const HomePage: React.FC<Props> = ({
   isManual,
   isAutoIAPTracking,
   isLoggingEnabled,
+  isConnectionTrackingEnabled,
   packageName,
   applicationVersionName,
   applicationVersionCode,
@@ -85,6 +89,10 @@ const HomePage: React.FC<Props> = ({
           builder.withApplicationId(packageName);
         }
 
+        if (isConnectionTrackingEnabled) {
+          builder.withEnableConnectionTracking(true);
+        }
+
         if (applicationVersionName && applicationVersionCode) {
           builder.withApplicationVersion(
             applicationVersionName,
@@ -114,6 +122,7 @@ const HomePage: React.FC<Props> = ({
     isManual,
     isAutoIAPTracking,
     isLoggingEnabled,
+    isConnectionTrackingEnabled,
     packageName,
     applicationVersionName,
     applicationVersionCode,
@@ -128,23 +137,14 @@ const HomePage: React.FC<Props> = ({
   }, [currentScreen, setCurrentScreen]);
 
   React.useEffect(() => {
-    BackHandler.addEventListener("hardwareBackPress", onBackPress);
-    return () =>
-      BackHandler.removeEventListener("hardwareBackPress", onBackPress);
+    const subscription = BackHandler.addEventListener(
+      "hardwareBackPress",
+      onBackPress,
+    );
+    return () => subscription.remove();
   }, [onBackPress]);
 
   switch (currentScreen) {
-    case Screen.HomeScreen:
-      return (
-        <Swiper style={{}}>
-          {!isLoading && <AttributionTab isManual={isManual} />}
-          {!isLoading && <ThirdPartyTab setCurrentScreen={setCurrentScreen} />}
-          {!isLoading && <IAPTab isAutoIAPTracking={isAutoIAPTracking} />}
-          {!isLoading && <EventTab />}
-          {!isLoading && <RemoteConfigTab />}
-          {!isLoading && <CrashTab />}
-        </Swiper>
-      );
     case Screen.IronsourceScreen:
       return <IronsourcePage />;
     // Use ironsource legacy page when using ironsource 2.x and below.
@@ -152,16 +152,56 @@ const HomePage: React.FC<Props> = ({
     //       return <IronsourceLegacyPage />;
     case Screen.ApplovinScreen:
       return <ApplovinPage />;
+    case Screen.HomeScreen:
     default:
+      if (isLoading) {
+        return <View style={globalStyles.container} />;
+      }
+
       return (
-        <Swiper style={{}}>
-          {!isLoading && <AttributionTab isManual={isManual} />}
-          {!isLoading && <ThirdPartyTab setCurrentScreen={setCurrentScreen} />}
-          {!isLoading && <IAPTab isAutoIAPTracking={isAutoIAPTracking} />}
-          {!isLoading && <EventTab />}
-          {!isLoading && <RemoteConfigTab />}
-          {!isLoading && <CrashTab />}
-        </Swiper>
+        <BottomTabs
+          tabs={[
+            {
+              key: "attribution",
+              label: "Attribution",
+              render: () => <AttributionTab isManual={isManual} />,
+            },
+            {
+              key: "sdk",
+              label: "SDK",
+              render: () => <SdkTab />,
+            },
+            {
+              key: "events",
+              label: "Events",
+              render: () => <EventTab />,
+            },
+            {
+              key: "iap",
+              label: "IAP",
+              render: () => <IAPTab isAutoIAPTracking={isAutoIAPTracking} />,
+            },
+            {
+              key: "remoteConfig",
+              label: "Remote Config",
+              // RemoteConfigTab brings its own ScrollView.
+              scrollable: false,
+              render: () => <RemoteConfigTab />,
+            },
+            {
+              key: "crashes",
+              label: "Crashes",
+              render: () => <CrashTab />,
+            },
+            {
+              key: "thirdParty",
+              label: "3rd Party",
+              render: () => (
+                <ThirdPartyTab setCurrentScreen={setCurrentScreen} />
+              ),
+            },
+          ]}
+        />
       );
   }
 };

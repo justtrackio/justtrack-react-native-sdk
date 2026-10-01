@@ -71,9 +71,7 @@ describe('PublishEvent', () => {
     });
 
     it('should remove dimension when value is undefined', () => {
-      const event = new AppEvent('test_event')
-        .addDimension('key1', 'value1')
-        .addDimension('key1', undefined);
+      const event = new AppEvent('test_event').addDimension('key1', 'value1').addDimension('key1', undefined);
 
       expect(event.getDimensions()).toEqual({});
     });
@@ -158,6 +156,59 @@ describe('PublishEvent', () => {
     });
   });
 
+  describe('track with values that are not class instances', () => {
+    it('should track a plain object with a currency as Money', async () => {
+      await track('purchase', {}, { value: 1.99, currency: 'USD' }).promise;
+
+      expect(mockNativeBridge.publishEvent).toHaveBeenCalledWith('purchase', {}, 1.99, null, 'USD');
+    });
+
+    it('should track a plain object with a unit as Value', async () => {
+      await track('level_complete', {}, { value: 3, unit: Unit.Count }).promise;
+
+      expect(mockNativeBridge.publishEvent).toHaveBeenCalledWith('level_complete', {}, 3, Unit.Count, null);
+    });
+
+    it('should track a Money restored from JSON', async () => {
+      const restored = JSON.parse(JSON.stringify(new Money(4.5, 'EUR')));
+
+      await track('purchase', {}, restored).promise;
+
+      expect(mockNativeBridge.publishEvent).toHaveBeenCalledWith('purchase', {}, 4.5, null, 'EUR');
+    });
+
+    it('should track a Value restored from JSON', async () => {
+      const restored = JSON.parse(JSON.stringify(new Value(7, Unit.Seconds)));
+
+      await track('level_complete', {}, restored).promise;
+
+      expect(mockNativeBridge.publishEvent).toHaveBeenCalledWith('level_complete', {}, 7, Unit.Seconds, null);
+    });
+
+    it('should track a Money coming from another copy of the package', async () => {
+      // Mirrors a second copy of the package in the bundle: same shape, different prototype.
+      class ForeignMoney {
+        constructor(
+          public value: number,
+          public currency: string,
+        ) {}
+      }
+      const foreign = new ForeignMoney(2.5, 'GBP');
+
+      expect(foreign instanceof Money).toBe(false);
+
+      await track('purchase', {}, foreign).promise;
+
+      expect(mockNativeBridge.publishEvent).toHaveBeenCalledWith('purchase', {}, 2.5, null, 'GBP');
+    });
+
+    it('should not send undefined for an object carrying neither unit nor currency', async () => {
+      await track('test_event', {}, { value: 5 } as never).promise;
+
+      expect(mockNativeBridge.publishEvent).toHaveBeenCalledWith('test_event', {}, 5, null, null);
+    });
+  });
+
   describe('publishEvent (deprecated)', () => {
     it('should handle string event name', async () => {
       await publishEvent('legacy_event');
@@ -179,7 +230,13 @@ describe('PublishEvent', () => {
       const event = new AppEvent('complex_event', value).addDimension('source', 'test');
       await publishEvent(event);
 
-      expect(mockNativeBridge.publishEvent).toHaveBeenCalledWith('complex_event', { source: 'test' }, 50, Unit.Count, null);
+      expect(mockNativeBridge.publishEvent).toHaveBeenCalledWith(
+        'complex_event',
+        { source: 'test' },
+        50,
+        Unit.Count,
+        null,
+      );
     });
   });
 });

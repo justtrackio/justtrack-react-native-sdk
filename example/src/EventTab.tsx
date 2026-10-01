@@ -85,6 +85,7 @@ const EventTab: React.FC = () => {
 
     track(new JtPurchaseEvent("clicked", "1", "token", "purchase", 1));
     track(new JtPurchaseEvent("click", "2", "token", "subscription", 2));
+    track(new JtPurchaseEvent("view", "3", "token", "purchase", 1));
 
     track(
       new JtAdEvent(

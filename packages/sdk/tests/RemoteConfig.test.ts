@@ -1,20 +1,11 @@
-import {
-  RemoteConfig,
-  remoteConfig,
-  DEFAULT_MIN_FETCH_INTERVAL,
-} from '../src/RemoteConfig';
-import type {
-  ExperimentAssignment,
-  RemoteConfigSettings,
-} from '../src/RemoteConfig';
+import { RemoteConfig, remoteConfig, DEFAULT_MIN_FETCH_INTERVAL } from '../src/RemoteConfig';
+import type { ExperimentAssignment, RemoteConfigSettings } from '../src/RemoteConfig';
 import { mockNativeBridge, resetAllMocks } from './__mocks__/nativeBridge';
 import { JustTrackError } from '../src/Error';
 
 jest.mock('../src/native', () => {
   const { mockNativeBridge } =
-    jest.requireActual<typeof import('./__mocks__/nativeBridge')>(
-      './__mocks__/nativeBridge',
-    );
+    jest.requireActual<typeof import('./__mocks__/nativeBridge')>('./__mocks__/nativeBridge');
   return mockNativeBridge;
 });
 
@@ -77,9 +68,7 @@ describe('RemoteConfig', () => {
       await instance.activate(experimentIds);
 
       expect(mockNativeBridge.remoteConfigActivate).toHaveBeenCalledTimes(1);
-      expect(mockNativeBridge.remoteConfigActivate).toHaveBeenCalledWith(
-        experimentIds,
-      );
+      expect(mockNativeBridge.remoteConfigActivate).toHaveBeenCalledWith(experimentIds);
     });
 
     it('should handle empty experiment IDs array', async () => {
@@ -91,9 +80,7 @@ describe('RemoteConfig', () => {
     it('should handle single experiment ID', async () => {
       await instance.activate(['single-exp']);
 
-      expect(mockNativeBridge.remoteConfigActivate).toHaveBeenCalledWith([
-        'single-exp',
-      ]);
+      expect(mockNativeBridge.remoteConfigActivate).toHaveBeenCalledWith(['single-exp']);
     });
 
     it('should return void on success', async () => {
@@ -104,21 +91,13 @@ describe('RemoteConfig', () => {
 
     it('should handle native errors and throw JustTrackError', async () => {
       const nativeError = new Error('Activation failed');
-      mockNativeBridge.remoteConfigActivate.mockRejectedValueOnce(
-        nativeError,
-      );
+      mockNativeBridge.remoteConfigActivate.mockRejectedValueOnce(nativeError);
 
-      await expect(instance.activate(['exp-1'])).rejects.toThrow(
-        JustTrackError,
-      );
+      await expect(instance.activate(['exp-1'])).rejects.toThrow(JustTrackError);
 
-      mockNativeBridge.remoteConfigActivate.mockRejectedValueOnce(
-        nativeError,
-      );
+      mockNativeBridge.remoteConfigActivate.mockRejectedValueOnce(nativeError);
 
-      await expect(instance.activate(['exp-1'])).rejects.toThrow(
-        'Activation failed',
-      );
+      await expect(instance.activate(['exp-1'])).rejects.toThrow('Activation failed');
     });
   });
 
@@ -126,12 +105,8 @@ describe('RemoteConfig', () => {
     it('should call native bridge remoteConfigFetchAndActivate', async () => {
       await instance.fetchAndActivate();
 
-      expect(
-        mockNativeBridge.remoteConfigFetchAndActivate,
-      ).toHaveBeenCalledTimes(1);
-      expect(
-        mockNativeBridge.remoteConfigFetchAndActivate,
-      ).toHaveBeenCalledWith();
+      expect(mockNativeBridge.remoteConfigFetchAndActivate).toHaveBeenCalledTimes(1);
+      expect(mockNativeBridge.remoteConfigFetchAndActivate).toHaveBeenCalledWith();
     });
 
     it('should return void on success', async () => {
@@ -142,21 +117,13 @@ describe('RemoteConfig', () => {
 
     it('should handle native errors and throw JustTrackError', async () => {
       const nativeError = new Error('Fetch and activate failed');
-      mockNativeBridge.remoteConfigFetchAndActivate.mockRejectedValueOnce(
-        nativeError,
-      );
+      mockNativeBridge.remoteConfigFetchAndActivate.mockRejectedValueOnce(nativeError);
 
-      await expect(instance.fetchAndActivate()).rejects.toThrow(
-        JustTrackError,
-      );
+      await expect(instance.fetchAndActivate()).rejects.toThrow(JustTrackError);
 
-      mockNativeBridge.remoteConfigFetchAndActivate.mockRejectedValueOnce(
-        nativeError,
-      );
+      mockNativeBridge.remoteConfigFetchAndActivate.mockRejectedValueOnce(nativeError);
 
-      await expect(instance.fetchAndActivate()).rejects.toThrow(
-        'Fetch and activate failed',
-      );
+      await expect(instance.fetchAndActivate()).rejects.toThrow('Fetch and activate failed');
     });
   });
 
@@ -169,9 +136,7 @@ describe('RemoteConfig', () => {
       instance.setConfig(settings);
 
       expect(mockNativeBridge.remoteConfigSetConfig).toHaveBeenCalledTimes(1);
-      expect(mockNativeBridge.remoteConfigSetConfig).toHaveBeenCalledWith(
-        3600,
-      );
+      expect(mockNativeBridge.remoteConfigSetConfig).toHaveBeenCalledWith(3600);
     });
 
     it('should handle default fetch interval', () => {
@@ -181,9 +146,7 @@ describe('RemoteConfig', () => {
 
       instance.setConfig(settings);
 
-      expect(mockNativeBridge.remoteConfigSetConfig).toHaveBeenCalledWith(
-        86400,
-      );
+      expect(mockNativeBridge.remoteConfigSetConfig).toHaveBeenCalledWith(86400);
     });
 
     it('should handle zero fetch interval', () => {
@@ -276,18 +239,12 @@ describe('RemoteConfig', () => {
         isPending: false,
       };
 
-      mockNativeBridge.remoteConfigGetAssignment.mockReturnValueOnce(
-        assignment,
-      );
+      mockNativeBridge.remoteConfigGetAssignment.mockReturnValueOnce(assignment);
 
       const result = instance.get('my_feature');
 
-      expect(
-        mockNativeBridge.remoteConfigGetAssignment,
-      ).toHaveBeenCalledTimes(1);
-      expect(mockNativeBridge.remoteConfigGetAssignment).toHaveBeenCalledWith(
-        'my_feature',
-      );
+      expect(mockNativeBridge.remoteConfigGetAssignment).toHaveBeenCalledTimes(1);
+      expect(mockNativeBridge.remoteConfigGetAssignment).toHaveBeenCalledWith('my_feature');
       expect(result).toEqual(assignment);
     });
 
@@ -315,9 +272,7 @@ describe('RemoteConfig', () => {
         isPending: true,
       };
 
-      mockNativeBridge.remoteConfigGetAssignment.mockReturnValueOnce(
-        assignment,
-      );
+      mockNativeBridge.remoteConfigGetAssignment.mockReturnValueOnce(assignment);
 
       const result = instance.get('pending_feature');
 
@@ -327,16 +282,12 @@ describe('RemoteConfig', () => {
 
   describe('getString', () => {
     it('should return string value for given config key', () => {
-      mockNativeBridge.remoteConfigGetString.mockReturnValueOnce(
-        'string_value',
-      );
+      mockNativeBridge.remoteConfigGetString.mockReturnValueOnce('string_value');
 
       const result = instance.getString('string_key');
 
       expect(mockNativeBridge.remoteConfigGetString).toHaveBeenCalledTimes(1);
-      expect(mockNativeBridge.remoteConfigGetString).toHaveBeenCalledWith(
-        'string_key',
-      );
+      expect(mockNativeBridge.remoteConfigGetString).toHaveBeenCalledWith('string_key');
       expect(result).toBe('string_value');
     });
 
@@ -372,9 +323,7 @@ describe('RemoteConfig', () => {
       const result = instance.getBoolean('bool_true_key');
 
       expect(mockNativeBridge.remoteConfigGetBoolean).toHaveBeenCalledTimes(1);
-      expect(mockNativeBridge.remoteConfigGetBoolean).toHaveBeenCalledWith(
-        'bool_true_key',
-      );
+      expect(mockNativeBridge.remoteConfigGetBoolean).toHaveBeenCalledWith('bool_true_key');
       expect(result).toBe(true);
     });
 
@@ -422,9 +371,7 @@ describe('RemoteConfig', () => {
       const result = instance.getNumber('number_key');
 
       expect(mockNativeBridge.remoteConfigGetNumber).toHaveBeenCalledTimes(1);
-      expect(mockNativeBridge.remoteConfigGetNumber).toHaveBeenCalledWith(
-        'number_key',
-      );
+      expect(mockNativeBridge.remoteConfigGetNumber).toHaveBeenCalledWith('number_key');
       expect(result).toBe(42);
     });
 

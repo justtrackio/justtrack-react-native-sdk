@@ -75,10 +75,11 @@ class JustTrackSdkInternalBridgeModuleImpl implements AttributionListener, Retar
     boolean manualStart,
     boolean loggingEnabled,
     @Nullable String serverUrl,
+    boolean enableConnectionTracking,
     @NonNull Promise promise
   ) {
     try {
-      final SdkBuilder builder;
+      final JustTrackSdkBuilder builder;
       if (currentActivity != null) {
         builder = new JustTrackSdkBuilder(currentActivity, apiToken);
       } else {
@@ -122,6 +123,7 @@ class JustTrackSdkInternalBridgeModuleImpl implements AttributionListener, Retar
 
       builder.setManualStart(manualStart);
       builder.setLoggingEnabled(loggingEnabled);
+      builder.setEnableConnectionTracking(enableConnectionTracking);
 
       if (serverUrl != null) {
         builder.setServerUrl(serverUrl);
@@ -223,6 +225,33 @@ class JustTrackSdkInternalBridgeModuleImpl implements AttributionListener, Retar
     try {
       JustTrackSdk sdk = getInstance();
       sdk.setAutomaticInAppPurchaseTracking(automaticInAppPurchaseTracking);
+      promise.resolve(null);
+    } catch (Exception e) {
+      rejectWithError(promise, e);
+    }
+  }
+
+  void setGlobalDimension0(@Nullable String value, @NonNull Promise promise) {
+    try {
+      getInstance().setGlobalDimension0(value);
+      promise.resolve(null);
+    } catch (Exception e) {
+      rejectWithError(promise, e);
+    }
+  }
+
+  void setGlobalDimension1(@Nullable String value, @NonNull Promise promise) {
+    try {
+      getInstance().setGlobalDimension1(value);
+      promise.resolve(null);
+    } catch (Exception e) {
+      rejectWithError(promise, e);
+    }
+  }
+
+  void setGlobalDimension2(@Nullable String value, @NonNull Promise promise) {
+    try {
+      getInstance().setGlobalDimension2(value);
       promise.resolve(null);
     } catch (Exception e) {
       rejectWithError(promise, e);
@@ -377,14 +406,6 @@ class JustTrackSdkInternalBridgeModuleImpl implements AttributionListener, Retar
       );
 
       forwardNull(promise, sdk.forwardAdImpression(adImpression));
-    } catch (Exception e) {
-      rejectWithError(promise, e);
-    }
-  }
-
-  void getTestGroupId(@NonNull Promise promise) {
-    try {
-      forward(promise, getInstance().getTestGroupId());
     } catch (Exception e) {
       rejectWithError(promise, e);
     }
@@ -553,7 +574,6 @@ class JustTrackSdkInternalBridgeModuleImpl implements AttributionListener, Retar
   private static WritableMap serializeAttribution(@NonNull Attribution response) {
     WritableMap map = new WritableNativeMap();
     map.putString("userType", response.getUserType());
-    map.putString("type", response.getType());
     map.putMap("campaign", serializeCampaign(response.getCampaign()));
     map.putMap("channel", serializeChannel(response.getChannel()));
     map.putMap("partner", serializeNamed(response.getPartner()));
@@ -594,7 +614,9 @@ class JustTrackSdkInternalBridgeModuleImpl implements AttributionListener, Retar
 
   @NonNull
   private static WritableMap serializeCampaign(@NonNull Campaign data) {
-    WritableMap map = serializeNamed(data);
+    WritableMap map = new WritableNativeMap();
+    map.putString("id", data.getId());
+    map.putString("name", data.getName());
     map.putString("type", data.getType());
     map.putBoolean("isOrganic", data.isOrganic());
 

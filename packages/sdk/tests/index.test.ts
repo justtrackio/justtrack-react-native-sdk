@@ -95,6 +95,7 @@ describe('JusttrackSdkBuilder', () => {
         false,
         false,
         null,
+        false,
       );
     });
 
@@ -110,7 +111,8 @@ describe('JusttrackSdkBuilder', () => {
         .withAutomaticInAppPurchaseTracking(false)
         .withManualStart(true)
         .withLoggingEnabled(true)
-        .withServerUrl('https://example.com');
+        .withServerUrl('https://example.com')
+        .withEnableConnectionTracking(true);
 
       await builder.initialize();
 
@@ -129,6 +131,7 @@ describe('JusttrackSdkBuilder', () => {
         true,
         true,
         'https://example.com',
+        true,
       );
     });
   });

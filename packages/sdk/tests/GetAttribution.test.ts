@@ -20,15 +20,13 @@ describe('GetAttribution', () => {
       expect(result).toHaveProperty('createdAt');
       expect(result.createdAt).toBeInstanceOf(Date);
       expect(result.userType).toBe('acquisition');
-      expect(result.type).toBe('install');
     });
 
     it('should convert timestamp to Date object', async () => {
       const timestamp = 1234567890000;
       mockNativeBridge.getAttribution.mockResolvedValueOnce({
         userType: 'acquisition',
-        type: 'install',
-        campaign: { id: 1, name: 'test', type: 'acquisition', isOrganic: false },
+        campaign: { id: '1', name: 'test', type: 'acquisition', isOrganic: false },
         partner: { id: 2, name: 'partner' },
         channel: { id: 3, name: 'channel', isIncent: false },
         sourceId: null,
@@ -50,9 +48,8 @@ describe('GetAttribution', () => {
 
       expect(result).toMatchObject({
         userType: 'acquisition',
-        type: 'install',
         campaign: expect.objectContaining({
-          id: expect.any(Number),
+          id: expect.any(String),
           name: expect.any(String),
           type: expect.any(String),
           isOrganic: expect.any(Boolean),
@@ -74,8 +71,7 @@ describe('GetAttribution', () => {
     it('should handle attribution data with all optional fields populated', async () => {
       mockNativeBridge.getAttribution.mockResolvedValueOnce({
         userType: 'retargeting',
-        type: 'reattribution',
-        campaign: { id: 10, name: 'retargeting-campaign', type: 'retargeting', isOrganic: false },
+        campaign: { id: '10', name: 'retargeting-campaign', type: 'retargeting', isOrganic: false },
         partner: { id: 20, name: 'retargeting-partner' },
         channel: { id: 30, name: 'retargeting-channel', isIncent: true },
         sourceId: 'source-123',
@@ -89,7 +85,6 @@ describe('GetAttribution', () => {
       const result = await getAttribution();
 
       expect(result.userType).toBe('retargeting');
-      expect(result.type).toBe('reattribution');
       expect(result.sourceId).toBe('source-123');
       expect(result.sourceBundleId).toBe('com.source.bundle');
       expect(result.sourcePlacement).toBe('banner');
@@ -137,7 +132,7 @@ describe('GetAttribution', () => {
       const mockListener = jest.fn();
 
       const subscription = registerAttributionListener(mockListener);
-      
+
       expect(() => subscription.remove()).not.toThrow();
     });
   });

@@ -82,7 +82,7 @@ dependencies {
   implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 
   implementation ("io.justtrack:adapter-firebase:1.0.1")
-  implementation ("io.justtrack:justtrack-android-sdk:7.1.0-rc1")
+  implementation ("io.justtrack:justtrack-android-sdk:8.0.0")
 }
 
 react {

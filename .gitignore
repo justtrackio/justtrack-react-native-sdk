@@ -10,8 +10,14 @@ yarn-error.log
 
 .yarn/install-state.gz
 
+# Kotlin
+.kotlin/
+
 .idea
 
 # Local developer secrets
 local.properties
 example/src/localConfig.generated.ts
+
+# Codegraph index
+.codegraph/

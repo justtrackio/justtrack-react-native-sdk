@@ -1,11 +1,12 @@
 import type { Spec } from '../../src/NativeJustTrackSdkInternalBridge';
 
 type MockedSpec = {
-  [K in keyof Spec]: Spec[K] extends (...args: infer A) => infer R
-    ? jest.Mock<R, A>
-    : Spec[K];
+  [K in keyof Spec]: Spec[K] extends (...args: infer A) => infer R ? jest.Mock<R, A> : Spec[K];
 };
 
+/**
+ *
+ */
 export const mockNativeBridge = {
   getConstants: jest.fn(() => ({})),
 
@@ -18,9 +19,8 @@ export const mockNativeBridge = {
   getAttribution: jest.fn(() =>
     Promise.resolve({
       userType: 'acquisition',
-      type: 'install',
       campaign: {
-        id: 1,
+        id: '1',
         name: 'test_campaign',
         type: 'acquisition',
         isOrganic: false,
@@ -43,7 +43,6 @@ export const mockNativeBridge = {
     }),
   ),
 
-  getTestGroupId: jest.fn(() => Promise.resolve(null)),
   getInstallInstanceId: jest.fn(() => Promise.resolve('test_instance_id')),
 
   publishEvent: jest.fn(() => Promise.resolve()),
@@ -80,6 +79,9 @@ export const mockNativeBridge = {
 
   setUserId: jest.fn(() => Promise.resolve()),
   setFirebaseAppInstanceId: jest.fn(() => Promise.resolve()),
+  setGlobalDimension0: jest.fn(() => Promise.resolve()),
+  setGlobalDimension1: jest.fn(() => Promise.resolve()),
+  setGlobalDimension2: jest.fn(() => Promise.resolve()),
   setExperimentVariant: jest.fn(() => Promise.resolve()),
   setAutomaticInAppPurchaseTracking: jest.fn(() => Promise.resolve()),
 
@@ -94,8 +96,11 @@ export const mockNativeBridge = {
   remoteConfigGetNumber: jest.fn(() => null),
 } as unknown as MockedSpec;
 
+/**
+ * Reset all mock functions to their initial state.
+ */
 export function resetAllMocks() {
-  Object.values(mockNativeBridge).forEach((mock) => {
+  Object.values(mockNativeBridge).forEach(mock => {
     if (typeof mock === 'function' && 'mockClear' in mock) {
       (mock as jest.Mock).mockClear();
     }

@@ -24,5 +24,5 @@ Pod::Spec.new do |s|
       s.dependency "React-utils", :configurations => []
       s.dependency "React-debug", :configurations => []
     end
-    s.dependency 'JustTrackSDK', '7.1.0'
+    s.dependency 'JustTrackSDK', '8.0.0'
 end

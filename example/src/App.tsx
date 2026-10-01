@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import {
   Platform,
+  SafeAreaView,
+  ScrollView,
   View,
   Text,
   Button,
@@ -18,11 +20,28 @@ enum Screen {
   HomeScreen,
 }
 
+/**
+ * Shared wrapper for the setup screens: keeps content clear of the system bars and
+ * scrollable, so nothing is stranded off-screen on smaller devices.
+ */
+const Screens: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <SafeAreaView style={globalStyles.tabsRoot}>
+    <ScrollView
+      contentContainerStyle={globalStyles.tabsScroll}
+      keyboardShouldPersistTaps="handled"
+    >
+      {children}
+    </ScrollView>
+  </SafeAreaView>
+);
+
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState(Screen.InitScreen);
   const [isManual, setIsManual] = useState<boolean>(false);
   const [isAutoIAPTracking, setIsAutoIAPTracking] = useState<boolean>(true);
-  const [isLoggingEnabled, setIsLoggingEnabled] = useState<boolean>(false);
+  const [isLoggingEnabled, setIsLoggingEnabled] = useState<boolean>(true);
+  const [isConnectionTrackingEnabled, setIsConnectionTrackingEnabled] =
+    useState<boolean>(true);
   const [packageName, setPackageName] = useState<string>("");
   const [applicationVersionName, setApplicationVersionName] =
     useState<string>("");
@@ -151,108 +170,125 @@ export default function App() {
   }, []);
 
   const renderInitScreen = () => (
-    <View style={globalStyles.container}>
-      <Text style={globalStyles.title}>Initialize Application</Text>
-      <View style={globalStyles.tab}>
-        <Button title="Request ATT Before SDK" onPress={() => start(true)} />
+    <Screens>
+      <View style={globalStyles.container}>
+        <Text style={globalStyles.title}>Initialize Application</Text>
+        <View style={globalStyles.tab}>
+          <Button title="Request ATT Before SDK" onPress={() => start(true)} />
+        </View>
+        <View style={globalStyles.tab}>
+          <Button title="Request ATT After SDK" onPress={() => start(false)} />
+        </View>
+        <View style={globalStyles.tab}>
+          <Button title="Request ATT Before SDK" onPress={() => start(true)} />
+        </View>
+        <View style={globalStyles.tab}>
+          <Button title="Request ATT After SDK" onPress={() => start(false)} />
+        </View>
+        <View style={globalStyles.tab}>
+          <Button
+            title="Request ATT Same Time With SDK"
+            onPress={() => requestATTAndInitializedSDKSameTime()}
+          />
+        </View>
+        <View style={globalStyles.tab}>
+          <Button
+            title="Request ATT With Delay"
+            onPress={() => requestWithDelay()}
+          />
+        </View>
       </View>
-      <View style={globalStyles.tab}>
-        <Button title="Request ATT After SDK" onPress={() => start(false)} />
-      </View>
-      <View style={globalStyles.tab}>
-        <Button title="Request ATT Before SDK" onPress={() => start(true)} />
-      </View>
-      <View style={globalStyles.tab}>
-        <Button title="Request ATT After SDK" onPress={() => start(false)} />
-      </View>
-      <View style={globalStyles.tab}>
-        <Button
-          title="Request ATT Same Time With SDK"
-          onPress={() => requestATTAndInitializedSDKSameTime()}
-        />
-      </View>
-      <View style={globalStyles.tab}>
-        <Button
-          title="Request ATT With Delay"
-          onPress={() => requestWithDelay()}
-        />
-      </View>
-    </View>
+    </Screens>
   );
 
   const renderPrivacySetup = () => (
-    <View style={globalStyles.container}>
-      <Text style={globalStyles.title}>Privacy Setup</Text>
-      <View style={globalStyles.tab}>
-        <Button title="Manual Start" onPress={() => runWithManualStart(true)} />
-      </View>
-      <View style={globalStyles.tab}>
-        <Button
-          title="Automatically Start"
-          onPress={() => runWithManualStart(false)}
-        />
-      </View>
-      <View style={globalStyles.packageSection}>
-        <Text>Package name (optional)</Text>
-        <View style={globalStyles.packageInputRow}>
-          <TextInput
-            style={globalStyles.packageInput}
-            value={packageName}
-            placeholder="package name"
-            autoCapitalize="none"
-            autoCorrect={false}
-            onChangeText={(text) => setPackageName(text)}
+    <Screens>
+      <View style={globalStyles.container}>
+        <Text style={globalStyles.title}>Privacy Setup</Text>
+        <View style={globalStyles.tab}>
+          <Button
+            title="Manual Start"
+            onPress={() => runWithManualStart(true)}
           />
-          <View style={globalStyles.packageClearButton}>
-            <Button title="Clear" onPress={() => setPackageName("")} />
-          </View>
         </View>
-        <Text style={globalStyles.versionLabel}>
-          Application version (optional)
-        </Text>
-        <View style={globalStyles.versionRow}>
-          <TextInput
-            style={globalStyles.versionInput}
-            value={applicationVersionName}
-            placeholder="Version name"
-            autoCapitalize="none"
-            autoCorrect={false}
-            onChangeText={(text) => setApplicationVersionName(text)}
+        <View style={globalStyles.tab}>
+          <Button
+            title="Automatically Start"
+            onPress={() => runWithManualStart(false)}
           />
-          <View style={[globalStyles.versionInputSpacing, { flex: 1 }]}>
+        </View>
+        <View style={globalStyles.packageSection}>
+          <Text>Package name (optional)</Text>
+          <View style={globalStyles.packageInputRow}>
             <TextInput
-              style={globalStyles.versionInput}
-              value={applicationVersionCode}
-              placeholder="Version code"
+              style={globalStyles.packageInput}
+              value={packageName}
+              placeholder="package name"
               autoCapitalize="none"
               autoCorrect={false}
-              keyboardType="numeric"
-              onChangeText={(text) => setApplicationVersionCode(text)}
+              onChangeText={(text) => setPackageName(text)}
             />
+            <View style={globalStyles.packageClearButton}>
+              <Button title="Clear" onPress={() => setPackageName("")} />
+            </View>
           </View>
-          <View style={globalStyles.versionClearButton}>
-            <Button
-              title="Clear"
-              onPress={() => {
-                setApplicationVersionName("");
-                setApplicationVersionCode("");
-              }}
+          <Text style={globalStyles.versionLabel}>
+            Application version (optional)
+          </Text>
+          <View style={globalStyles.versionRow}>
+            <TextInput
+              style={globalStyles.versionInput}
+              value={applicationVersionName}
+              placeholder="Version name"
+              autoCapitalize="none"
+              autoCorrect={false}
+              onChangeText={(text) => setApplicationVersionName(text)}
             />
+            <View style={[globalStyles.versionInputSpacing, { flex: 1 }]}>
+              <TextInput
+                style={globalStyles.versionInput}
+                value={applicationVersionCode}
+                placeholder="Version code"
+                autoCapitalize="none"
+                autoCorrect={false}
+                keyboardType="numeric"
+                onChangeText={(text) => setApplicationVersionCode(text)}
+              />
+            </View>
+            <View style={globalStyles.versionClearButton}>
+              <Button
+                title="Clear"
+                onPress={() => {
+                  setApplicationVersionName("");
+                  setApplicationVersionCode("");
+                }}
+              />
+            </View>
           </View>
         </View>
+        <View style={globalStyles.switchContainer}>
+          <Text>Enable Logging</Text>
+          <Switch
+            value={isLoggingEnabled}
+            onValueChange={setIsLoggingEnabled}
+          />
+        </View>
+        <View style={globalStyles.switchContainer}>
+          <Text>Automatically IAP Tracking</Text>
+          <Switch
+            value={isAutoIAPTracking}
+            onValueChange={setIsAutoIAPTracking}
+          />
+        </View>
+        <View style={globalStyles.switchContainer}>
+          <Text>Enable Connection Tracking</Text>
+          <Switch
+            value={isConnectionTrackingEnabled}
+            onValueChange={setIsConnectionTrackingEnabled}
+          />
+        </View>
       </View>
-      <View style={globalStyles.switchContainer}>
-        <Text>Enable Logging</Text>
-        <Switch value={isLoggingEnabled} onValueChange={setIsLoggingEnabled} />
-      </View>
-      <View style={globalStyles.switchContainer}>
-        <Text>Automatically IAP Tracking</Text>
-        <Switch
-          value={isAutoIAPTracking}
-          onValueChange={setIsAutoIAPTracking}
-        />
-      </View>
-    </View>
+    </Screens>
   );
 
   switch (currentScreen) {
@@ -266,6 +302,7 @@ export default function App() {
           isManual={isManual}
           isAutoIAPTracking={isAutoIAPTracking}
           isLoggingEnabled={isLoggingEnabled}
+          isConnectionTrackingEnabled={isConnectionTrackingEnabled}
           packageName={
             packageName.trim().length > 0 ? packageName.trim() : null
           }

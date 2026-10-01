@@ -1,7 +1,6 @@
 import { TurboModuleRegistry } from 'react-native';
 import type { TurboModule } from 'react-native';
 import type { InternalAttributionData } from './GetAttribution';
-import type { TestGroupId } from './GetTestGroupId';
 import type { AdvertiserIdInfo } from './GetAdvertiserIdInfo';
 import type { RetargetingParameters } from './RetargetingParameters';
 import type { InternalPreliminaryRetargetingParameters } from './PreliminaryRetargetingParameters';
@@ -27,13 +26,13 @@ export interface Spec extends TurboModule {
     manualStart: boolean,
     loggingEnabled: boolean,
     serverUrl: string | null,
+    enableConnectionTracking: boolean,
   ): Promise<void>;
   start(): Promise<boolean>;
   stop(): Promise<boolean>;
   anonymize(): Promise<boolean>;
   isRunning(): Promise<boolean>;
   getAttribution(): Promise<InternalAttributionData>;
-  getTestGroupId(): Promise<TestGroupId | null>;
   getInstallInstanceId(): Promise<string>;
   publishEvent(
     eventName: string,
@@ -60,6 +59,9 @@ export interface Spec extends TurboModule {
   setAutomaticInAppPurchaseTracking(automaticInAppPurchaseTracking: boolean): Promise<void>;
   setUserId(userId: string): Promise<void>;
   setFirebaseAppInstanceId(firebaseAppInstanceId: string): Promise<void>;
+  setGlobalDimension0(value: string | null): Promise<void>;
+  setGlobalDimension1(value: string | null): Promise<void>;
+  setGlobalDimension2(value: string | null): Promise<void>;
   getRetargetingParameters(): Promise<RetargetingParameters | null>;
   getPreliminaryRetargetingParameters(): Promise<InternalPreliminaryRetargetingParameters | null>;
   setExperimentVariant(experiment: string, variant: string, tags: string[] | null, happenedAtMs: number): Promise<void>;

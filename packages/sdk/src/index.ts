@@ -5,7 +5,6 @@ export * from './ForwardTransaction';
 export * from './GetAdvertiserIdInfo';
 export * from './GetAttribution';
 export * from './GetInstallInstanceId';
-export * from './GetTestGroupId';
 export * from './PreliminaryRetargetingParameters';
 export * from './Privacy';
 export * from './PublishEvent';
@@ -14,6 +13,7 @@ export * from './RetargetingParameters';
 export * from './SetAutomaticInAppPurchaseTracking';
 export * from './SetUserId';
 export * from './SetFirebaseAppInstanceId';
+export * from './SetGlobalDimensions';
 export * from './SetExperimentVariant';
 
 import { rethrowNativeError } from './ErrorHandling';
@@ -46,6 +46,8 @@ export class JusttrackSdkBuilder {
   private manualStart: boolean = false;
 
   private loggingEnabled: boolean = false;
+
+  private enableConnectionTracking: boolean = false;
 
   private serverUrl: string | null = null;
 
@@ -199,6 +201,17 @@ export class JusttrackSdkBuilder {
   }
 
   /**
+   * Enable connection tracking. When enabled, the SDK adds a dimension to every tracked event indicating whether the device is online or offline. Default: false
+   *
+   * @param enabled whether connection tracking should be enabled or not
+   * @return The builder so you can chain methods if you want.
+   */
+  withEnableConnectionTracking(enabled: boolean): JusttrackSdkBuilder {
+    this.enableConnectionTracking = enabled;
+    return this;
+  }
+
+  /**
    * Set the server URL for the SDK to query.
    *
    * @param serverUrl The server URL with scheme. e.g. https://justtrack.io
@@ -235,6 +248,7 @@ export class JusttrackSdkBuilder {
         this.manualStart,
         this.loggingEnabled,
         this.serverUrl,
+        this.enableConnectionTracking,
       );
     } catch (nativeError) {
       rethrowNativeError(nativeError, 'init');

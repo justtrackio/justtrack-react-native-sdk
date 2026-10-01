@@ -17,7 +17,7 @@ Pod::Spec.new do |s|
   s.requires_arc = true
   s.private_header_files = "ios/**/*.h"
 
-  s.dependency 'JustTrackSDKGoogleOdmAdapter', '1.0.0-rc1'
+  s.dependency 'JustTrackSDKGoogleOdmAdapter', '1.0.1'
   s.dependency 'React-Core'
 
   if ENV['RCT_NEW_ARCH_ENABLED'] == '1'

@@ -1,6 +1,6 @@
 {
   "name": "justtrack-adapter-firebase",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A React Native adapter that enables seamless integration of Firebase with the JustTrack SDK.",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",

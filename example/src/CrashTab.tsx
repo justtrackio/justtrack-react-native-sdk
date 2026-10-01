@@ -5,6 +5,7 @@ import globalStyles from "./styles";
 
 type DebugBridgeModule = {
   triggerAnr: () => void;
+  triggerNativeCrash: () => void;
 };
 
 const debugBridge = NativeModules.DebugBridge as DebugBridgeModule | undefined;
@@ -26,10 +27,28 @@ const CrashTab: React.FC = () => {
     }
   };
 
+  const javascriptCrash = () => {
+    throw new Error("justtrack example app: intentional JavaScript crash");
+  };
+
+  const nativeCrash = () => {
+    if (debugBridge?.triggerNativeCrash) {
+      debugBridge.triggerNativeCrash();
+    } else {
+      console.warn("DebugBridge.triggerNativeCrash is not available.");
+    }
+  };
+
   return (
     <View style={globalStyles.container}>
-      <Text style={globalStyles.title}>Crash</Text>
+      <Text style={globalStyles.title}>Crashes</Text>
       <View>
+        <View style={globalStyles.tab}>
+          <Button title="Javascript Crash" onPress={() => javascriptCrash()} />
+        </View>
+        <View style={globalStyles.tab}>
+          <Button title="Native Crash" onPress={() => nativeCrash()} />
+        </View>
         <View style={globalStyles.tab}>
           <Button title="Javascript ANR" onPress={() => javascriptANR()} />
         </View>

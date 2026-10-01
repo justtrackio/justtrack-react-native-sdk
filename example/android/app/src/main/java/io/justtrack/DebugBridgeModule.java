@@ -34,4 +34,17 @@ public class DebugBridgeModule extends ReactContextBaseJavaModule {
       }
     });
   }
+
+  /**
+   * Throws an unchecked exception on the UI thread, which crashes the process so the
+   * SDK's crash reporting can be exercised. Runs on the UI thread so the crash is not
+   * swallowed by the React Native bridge's error handling.
+   */
+  @ReactMethod
+  public void triggerNativeCrash() {
+    Log.w(TAG, "Triggering a native crash on purpose");
+    UiThreadUtil.runOnUiThread(() -> {
+      throw new RuntimeException("justtrack example app: intentional native crash");
+    });
+  }
 }

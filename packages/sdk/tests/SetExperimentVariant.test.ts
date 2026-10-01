@@ -45,7 +45,12 @@ describe('SetExperimentVariant', () => {
     it('should call native bridge with empty tags array', async () => {
       await setExperimentVariant('test-experiment', 'variant-c', [], 5555555555);
 
-      expect(mockNativeBridge.setExperimentVariant).toHaveBeenCalledWith('test-experiment', 'variant-c', [], 5555555555);
+      expect(mockNativeBridge.setExperimentVariant).toHaveBeenCalledWith(
+        'test-experiment',
+        'variant-c',
+        [],
+        5555555555,
+      );
     });
 
     it('should call native bridge with maximum 5 tags', async () => {
@@ -99,7 +104,13 @@ describe('SetExperimentVariant', () => {
 
       expect(mockNativeBridge.setExperimentVariant).toHaveBeenCalledTimes(3);
       expect(mockNativeBridge.setExperimentVariant).toHaveBeenNthCalledWith(1, 'exp1', 'var1', ['tag-a'], 1111111111);
-      expect(mockNativeBridge.setExperimentVariant).toHaveBeenNthCalledWith(2, 'exp2', 'var2', ['tag-b', 'tag-c'], 1234567890);
+      expect(mockNativeBridge.setExperimentVariant).toHaveBeenNthCalledWith(
+        2,
+        'exp2',
+        'var2',
+        ['tag-b', 'tag-c'],
+        1234567890,
+      );
       expect(mockNativeBridge.setExperimentVariant).toHaveBeenNthCalledWith(3, 'exp3', 'var3', null, 3333333333);
     });
   });

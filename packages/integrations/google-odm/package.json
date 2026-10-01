@@ -1,6 +1,6 @@
 {
   "name": "justtrack-adapter-google-odm",
-  "version": "1.0.0-rc2",
+  "version": "1.0.1",
   "description": "A React Native adapter that enables seamless integration of Google ODM with the justtrack SDK.",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",

@@ -230,12 +230,18 @@ export function track(
     let unit: string | null = null;
     let currency: string | null = null;
 
-    if (value instanceof Money) {
+    // Classify by which field is present rather than with `instanceof`, so a value that is not an
+    // instance created by this copy of the package - a plain object, a value restored from JSON, or
+    // an instance from a second copy of this package in the bundle - is still recognised instead of
+    // being silently published without its value.
+    if (value != null) {
       amount = value.value;
-      currency = value.currency;
-    } else if (value instanceof Value) {
-      amount = value.value;
-      unit = value.unit;
+
+      if ('currency' in value) {
+        currency = value.currency;
+      } else {
+        unit = value.unit ?? null;
+      }
     }
 
     const result = JustTrackSdkInternalBridge.publishEvent(name, dims, amount, unit, currency);

@@ -30,13 +30,6 @@ interface BaseAttributionData {
   userType: string;
 
   /**
-   * Get the type of the attribution.
-   *
-   * @return The type of the attribution.
-   */
-  type: string;
-
-  /**
    * Get the campaign to which this user was attributed to.
    *
    * @return The campaign the user was attributed to.
@@ -104,7 +97,9 @@ export interface AttributionNamed {
 /**
  * A representation of the campaign the user was attributed to.
  */
-export interface AttributionCampaign extends AttributionNamed {
+export interface AttributionCampaign {
+  id: string;
+  name: string;
   /**
    * Get the type of the campaign. Can be "acquisition" or "retargeting".
    *
